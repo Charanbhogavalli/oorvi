@@ -1,0 +1,416 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function seasonPath(seasonId) {
+      return /databases/$(database)/documents/seasons/$(seasonId);
+    }
+
+    function workerPath(workerId) {
+      return /databases/$(database)/documents/workers/$(workerId);
+    }
+
+    function ledgerPath(seasonId, workerId) {
+      return /databases/$(database)/documents/workerSeasonLedgers/$(seasonId + '_' + workerId);
+    }
+
+    function isSeasonActiveAndOwned(s) {
+      return s.ownerId == request.auth.uid && s.status == 'active';
+    }
+
+    function isSeasonActiveInRange(s, dateStr) {
+      return s.ownerId == request.auth.uid
+        && s.status == 'active'
+        && dateStr >= s.startDate
+        && (!('endDate' in s) || dateStr <= s.endDate);
+    }
+
+    function isActiveSeasonOwnedByCaller(seasonId, dateStr) {
+      return exists(seasonPath(seasonId))
+        && isSeasonActiveInRange(get(seasonPath(seasonId)).data, dateStr);
+    }
+
+    function isWorkerOwnedByCaller(workerId) {
+      return exists(workerPath(workerId))
+        && get(workerPath(workerId)).data.ownerId == request.auth.uid;
+    }
+
+    function isAttendanceLedgerCreateValid(afterLedger, beforeEarned, earnedPaise) {
+      return afterLedger.totalEarnedPaise == beforeEarned + earnedPaise;
+    }
+
+    function isAttendanceLedgerUpdateValid(afterLedger, beforeLedger, deltaPaise) {
+      return afterLedger.totalEarnedPaise == beforeLedger.totalEarnedPaise + deltaPaise;
+    }
+
+    function isPaymentLedgerValid(afterLedger, beforeLedger, deltaPaidPaise) {
+      return afterLedger.totalPaidPaise == beforeLedger.totalPaidPaise + deltaPaidPaise
+        && afterLedger.totalEarnedPaise == beforeLedger.totalEarnedPaise;
+    }
+
+    function isPaymentCreateSynced(seasonId, workerId, afterLedger, amountPaise) {
+      return exists(ledgerPath(seasonId, workerId))
+        ? isPaymentLedgerValid(afterLedger, get(ledgerPath(seasonId, workerId)).data, amountPaise)
+        : (afterLedger.totalEarnedPaise == 0 && afterLedger.totalPaidPaise == amountPaise);
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'farmName', 'activeSeasonId', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('farmName' in data) || (data.farmName is string && data.farmName.size() <= 100))
+        && (!('activeSeasonId' in data) || isValidId(data.activeSeasonId))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorker(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'dailyWagePaise', 'joiningDate', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'mobile', 'dailyWagePaise', 'joiningDate', 'isActive', 'notes', 'createdAt', 'updatedAt'])
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 20))
+        && data.dailyWagePaise is int && data.dailyWagePaise > 0 && data.dailyWagePaise <= 100000000
+        && isValidDateStr(data.joiningDate)
+        && data.isActive is bool
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSeason(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'startDate', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'startDate', 'endDate', 'status', 'createdAt', 'closedAt'])
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && isValidDateStr(data.startDate)
+        && (!('endDate' in data) || (isValidDateStr(data.endDate) && data.endDate >= data.startDate))
+        && data.status in ['active', 'closed']
+        && data.createdAt is timestamp
+        && (!('closedAt' in data) || data.closedAt is timestamp);
+    }
+
+    function isExpectedAttendanceEarned(data) {
+      return (data.attendanceType == 'full' && data.earnedWagePaise == data.wageRatePaise)
+        || (data.attendanceType == 'half'
+          && (data.earnedWagePaise * 2 == data.wageRatePaise || data.earnedWagePaise * 2 == data.wageRatePaise + 1))
+        || (data.attendanceType == 'absent' && data.earnedWagePaise == 0);
+    }
+
+    function isValidAttendance(data, attendanceId) {
+      return data.keys().hasAll(['ownerId', 'seasonId', 'workerId', 'workDate', 'attendanceType', 'wageRatePaise', 'earnedWagePaise', 'correctionCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'seasonId', 'workerId', 'workDate', 'attendanceType', 'wageRatePaise', 'earnedWagePaise', 'correctionCount', 'createdAt', 'updatedAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.seasonId)
+        && isValidId(data.workerId)
+        && isValidDateStr(data.workDate)
+        && attendanceId == (data.seasonId + '_' + data.workerId + '_' + data.workDate)
+        && data.attendanceType in ['full', 'half', 'absent']
+        && data.wageRatePaise is int && data.wageRatePaise > 0 && data.wageRatePaise <= 100000000
+        && data.earnedWagePaise is int && data.earnedWagePaise >= 0
+        && isExpectedAttendanceEarned(data)
+        && data.correctionCount is int && data.correctionCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttendanceCorrection(data) {
+      return data.keys().hasAll(['ownerId', 'seasonId', 'workerId', 'workDate', 'previousType', 'newType', 'previousEarnedPaise', 'newEarnedPaise', 'wageRatePaise', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'seasonId', 'workerId', 'workDate', 'previousType', 'newType', 'previousEarnedPaise', 'newEarnedPaise', 'wageRatePaise', 'reason', 'createdAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.seasonId)
+        && isValidId(data.workerId)
+        && isValidDateStr(data.workDate)
+        && data.previousType in ['full', 'half', 'absent']
+        && data.newType in ['full', 'half', 'absent']
+        && data.previousEarnedPaise is int && data.previousEarnedPaise >= 0
+        && data.newEarnedPaise is int && data.newEarnedPaise >= 0
+        && data.wageRatePaise is int && data.wageRatePaise > 0
+        && (!('reason' in data) || (data.reason is string && data.reason.size() <= 200))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLedger(data, ledgerId) {
+      return data.keys().hasAll(['ownerId', 'seasonId', 'workerId', 'totalEarnedPaise', 'totalPaidPaise', 'pendingPaise', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'seasonId', 'workerId', 'totalEarnedPaise', 'totalPaidPaise', 'pendingPaise', 'updatedAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.seasonId)
+        && isValidId(data.workerId)
+        && ledgerId == (data.seasonId + '_' + data.workerId)
+        && data.totalEarnedPaise is int && data.totalEarnedPaise >= 0
+        && data.totalPaidPaise is int && data.totalPaidPaise >= 0
+        && data.pendingPaise is int
+        && data.pendingPaise == (data.totalEarnedPaise - data.totalPaidPaise)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data, paymentId) {
+      return data.keys().hasAll(['ownerId', 'seasonId', 'workerId', 'amountPaise', 'paymentDate', 'paymentMethod', 'idempotencyKey', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'seasonId', 'workerId', 'amountPaise', 'paymentDate', 'paymentMethod', 'note', 'idempotencyKey', 'createdAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.seasonId)
+        && isValidId(data.workerId)
+        && isValidId(data.idempotencyKey)
+        && paymentId == data.idempotencyKey
+        && data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000
+        && isValidDateStr(data.paymentDate)
+        && data.paymentMethod in ['cash', 'upi', 'other']
+        && (!('note' in data) || (data.note is string && data.note.size() <= 200))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['ownerId', 'seasonId', 'amountPaise', 'category', 'expenseDate', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'seasonId', 'amountPaise', 'category', 'expenseDate', 'description', 'createdAt', 'updatedAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.seasonId)
+        && data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000
+        && data.category in ['Seeds', 'Fertilisers', 'Pesticides', 'Fuel', 'Electricity', 'Irrigation', 'Transport', 'Machinery rental', 'Maintenance', 'Other']
+        && isValidDateStr(data.expenseDate)
+        && (!('description' in data) || (data.description is string && data.description.size() <= 240))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && existing().uid == request.auth.uid
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'farmName', 'activeSeasonId', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /workers/{workerId} {
+      allow get: if isSignedIn() && isValidId(workerId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(workerId)
+        && isValidWorker(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(workerId)
+        && isValidWorker(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'mobile', 'dailyWagePaise', 'joiningDate', 'isActive', 'notes', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /seasons/{seasonId} {
+      allow get: if isSignedIn() && isValidId(seasonId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(seasonId)
+        && isValidSeason(incoming())
+        && incoming().status == 'active'
+        && !('closedAt' in incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(seasonId)
+        && isValidSeason(incoming())
+        && existing().ownerId == request.auth.uid
+        && existing().status == 'active'
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (incoming().status == 'active'
+            && !('closedAt' in incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'startDate', 'endDate']))
+          ||
+          (incoming().status == 'closed'
+            && incoming().closedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'endDate', 'closedAt']))
+        );
+      allow delete: if false;
+    }
+
+    match /workerSeasonLedgers/{ledgerId} {
+      allow get: if isSignedIn() && isValidId(ledgerId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(ledgerId)
+        && isValidLedger(incoming(), ledgerId)
+        && incoming().updatedAt == request.time
+        && isWorkerOwnedByCaller(incoming().workerId)
+        && exists(seasonPath(incoming().seasonId))
+        && isSeasonActiveAndOwned(get(seasonPath(incoming().seasonId)).data);
+      allow update: if isSignedIn() && isValidId(ledgerId)
+        && isValidLedger(incoming(), ledgerId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().seasonId == existing().seasonId
+        && incoming().workerId == existing().workerId
+        && incoming().updatedAt == request.time
+        && exists(seasonPath(existing().seasonId))
+        && isSeasonActiveAndOwned(get(seasonPath(existing().seasonId)).data)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalEarnedPaise', 'totalPaidPaise', 'pendingPaise', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /attendance/{attendanceId} {
+      allow get: if isSignedIn() && isValidId(attendanceId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(attendanceId)
+        && isValidAttendance(incoming(), attendanceId)
+        && incoming().correctionCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isWorkerOwnedByCaller(incoming().workerId)
+        && isActiveSeasonOwnedByCaller(incoming().seasonId, incoming().workDate)
+        && existsAfter(ledgerPath(incoming().seasonId, incoming().workerId))
+        && isAttendanceLedgerCreateValid(
+             getAfter(ledgerPath(incoming().seasonId, incoming().workerId)).data,
+             exists(ledgerPath(incoming().seasonId, incoming().workerId))
+               ? get(ledgerPath(incoming().seasonId, incoming().workerId)).data.totalEarnedPaise
+               : 0,
+             incoming().earnedWagePaise
+           );
+      allow update: if isSignedIn() && isValidId(attendanceId)
+        && isValidAttendance(incoming(), attendanceId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().seasonId == existing().seasonId
+        && incoming().workerId == existing().workerId
+        && incoming().workDate == existing().workDate
+        && incoming().wageRatePaise == existing().wageRatePaise
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().correctionCount == existing().correctionCount + 1
+        && incoming().diff(existing()).affectedKeys().hasOnly(['attendanceType', 'earnedWagePaise', 'correctionCount', 'updatedAt'])
+        && isActiveSeasonOwnedByCaller(existing().seasonId, existing().workDate)
+        && exists(ledgerPath(existing().seasonId, existing().workerId))
+        && existsAfter(ledgerPath(existing().seasonId, existing().workerId))
+        && isAttendanceLedgerUpdateValid(
+             getAfter(ledgerPath(existing().seasonId, existing().workerId)).data,
+             get(ledgerPath(existing().seasonId, existing().workerId)).data,
+             incoming().earnedWagePaise - existing().earnedWagePaise
+           );
+      allow delete: if false;
+
+      match /corrections/{correctionId} {
+        allow get: if isSignedIn() && isValidId(attendanceId) && isValidId(correctionId)
+          && exists(/databases/$(database)/documents/attendance/$(attendanceId))
+          && get(/databases/$(database)/documents/attendance/$(attendanceId)).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn() && isValidId(attendanceId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isSignedIn() && isValidId(attendanceId) && isValidId(correctionId)
+          && isValidAttendanceCorrection(incoming())
+          && attendanceId == (incoming().seasonId + '_' + incoming().workerId + '_' + incoming().workDate)
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/attendance/$(attendanceId))
+          && getAfter(/databases/$(database)/documents/attendance/$(attendanceId)).data.ownerId == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isSignedIn() && isValidId(paymentId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(paymentId)
+        && isValidPayment(incoming(), paymentId)
+        && incoming().createdAt == request.time
+        && isWorkerOwnedByCaller(incoming().workerId)
+        && isActiveSeasonOwnedByCaller(incoming().seasonId, incoming().paymentDate)
+        && existsAfter(ledgerPath(incoming().seasonId, incoming().workerId))
+        && isPaymentCreateSynced(
+             incoming().seasonId,
+             incoming().workerId,
+             getAfter(ledgerPath(incoming().seasonId, incoming().workerId)).data,
+             incoming().amountPaise
+           );
+      allow update: if isSignedIn() && isValidId(paymentId)
+        && isValidPayment(incoming(), paymentId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().seasonId == existing().seasonId
+        && incoming().workerId == existing().workerId
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['amountPaise', 'paymentDate', 'paymentMethod', 'note'])
+        && isActiveSeasonOwnedByCaller(existing().seasonId, incoming().paymentDate)
+        && exists(ledgerPath(existing().seasonId, existing().workerId))
+        && existsAfter(ledgerPath(existing().seasonId, existing().workerId))
+        && isPaymentLedgerValid(
+             getAfter(ledgerPath(existing().seasonId, existing().workerId)).data,
+             get(ledgerPath(existing().seasonId, existing().workerId)).data,
+             incoming().amountPaise - existing().amountPaise
+           );
+      allow delete: if isSignedIn() && isValidId(paymentId)
+        && existing().ownerId == request.auth.uid
+        && isActiveSeasonOwnedByCaller(existing().seasonId, existing().paymentDate)
+        && exists(ledgerPath(existing().seasonId, existing().workerId))
+        && existsAfter(ledgerPath(existing().seasonId, existing().workerId))
+        && isPaymentLedgerValid(
+             getAfter(ledgerPath(existing().seasonId, existing().workerId)).data,
+             get(ledgerPath(existing().seasonId, existing().workerId)).data,
+             0 - existing().amountPaise
+           );
+    }
+
+    match /expenses/{expenseId} {
+      allow get: if isSignedIn() && isValidId(expenseId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(expenseId)
+        && isValidExpense(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isActiveSeasonOwnedByCaller(incoming().seasonId, incoming().expenseDate);
+      allow update: if isSignedIn() && isValidId(expenseId)
+        && isValidExpense(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().seasonId == existing().seasonId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['amountPaise', 'category', 'expenseDate', 'description', 'updatedAt'])
+        && isActiveSeasonOwnedByCaller(existing().seasonId, incoming().expenseDate);
+      allow delete: if isSignedIn() && isValidId(expenseId)
+        && existing().ownerId == request.auth.uid
+        && isActiveSeasonOwnedByCaller(existing().seasonId, existing().expenseDate);
+    }
+  }
+}

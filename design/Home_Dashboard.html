@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OORVI — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2033d8c31fdf8144===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#014BAA',
+        'light-cream': '#F8F3F0',
+        'pure-white': '#FFFFFF',
+        'primary-text': '#202124',
+        'secondary-text': '#70757D',
+        'primary': '#014BAA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001944',
+        'primary-tint': '#EDF0FF',
+        'surface': '#F8F3F0',
+        'on-surface': '#202124',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#202124',
+        'surface-container-low': '#F5F0ED',
+        'on-surface-variant': '#484644',
+        'outline': '#CAC6C3',
+        'outline-variant': '#E6E2DF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-2xl mx-auto">
+
+    <!-- Shared Top Header -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2" aria-label="OORVI">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#014BAA"></rect>
+          <circle cx="18" cy="18" r="8.5" stroke="#FFFFFF" stroke-width="3.5"></circle>
+          <path d="M18 9.5V14.5M18 21.5V26.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-md font-extrabold tracking-tight text-primary leading-none">OORVI</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Select agricultural season" class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-full bg-primary-tint text-primary border border-primary/20 font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md">Kharif 2026</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 px-4 pt-5 pb-24 flex flex-col gap-6">
+
+      <!-- Greeting & Preview Mode Switch -->
+      <section class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Good morning</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kharif 2026 · Sample Preview</p>
+        </div>
+        <button id="toggleEmptyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+          <span id="toggleEmptyLabel" data-design-text-token="label-sm">View Empty State</span>
+        </button>
+      </section>
+
+      <!-- Financial Summary (4 Figures) -->
+      <section aria-label="Season financial summary" class="grid grid-cols-2 gap-3">
+        <!-- Earned Wages -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Wages Earned</span>
+            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">work_history</span>
+          </div>
+          <p id="statEarned" class="font-headline text-headline-md text-on-surface-container tabular-nums" data-design-text-token="headline-md">₹48,500</p>
+        </article>
+
+        <!-- Wages Paid -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Wages Paid</span>
+            <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+          </div>
+          <p id="statPaid" class="font-headline text-headline-md text-on-surface-container tabular-nums" data-design-text-token="headline-md">₹36,100</p>
+        </article>
+
+        <!-- Pending Wages -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending Wages</span>
+            <span class="material-symbols-outlined text-warning text-[18px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <p id="statPending" class="font-headline text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">₹12,400</p>
+        </article>
+
+        <!-- Other Farm Expenses -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Other Farm Expenses</span>
+            <span class="material-symbols-outlined text-secondary-text text-[18px]" aria-hidden="true">receipt_long</span>
+          </div>
+          <p id="statExpenses" class="font-headline text-headline-md text-on-surface-container tabular-nums" data-design-text-token="headline-md">₹18,750</p>
+        </article>
+      </section>
+
+      <!-- Primary Quick Actions -->
+      <section aria-label="Quick actions" class="flex flex-col gap-3">
+        <!-- Prominent Primary Action: Mark Attendance -->
+        <a href="../daily-attendance/DailyAttendance.html" class="w-full bg-primary text-on-primary rounded-md p-4 flex items-center justify-between gap-3 shadow-sm hover:bg-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded bg-on-primary/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-on-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-primary" data-design-text-token="title-lg">Mark Attendance</span>
+              <span id="attendanceCtaSub" class="font-body text-body-md text-on-primary/85" data-design-text-token="body-md">Record today’s worker attendance</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-on-primary shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Secondary Quick Actions Grid -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col items-center justify-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change min-h-[84px]">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Pay Workers</span>
+          </button>
+
+          <button type="button" class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col items-center justify-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change min-h-[84px]">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Add Expense</span>
+          </button>
+
+          <a href="../worker-list/WorkerList.html" class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col items-center justify-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change min-h-[84px]">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">group</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">View Workers</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Today's Attendance Summary (Populated State) -->
+      <section id="todaySummaryCard" class="bg-surface-container border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Today’s Attendance</h2>
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">08 Dec</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-success-container/50 rounded p-2.5 flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">6</span>
+            <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Present</span>
+          </div>
+          <div class="bg-warning-container/60 rounded p-2.5 flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">2</span>
+            <span class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Half-Day</span>
+          </div>
+          <div class="bg-error-container/50 rounded p-2.5 flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-on-error-container tabular-nums" data-design-text-token="headline-md">1</span>
+            <span class="font-label text-label-sm text-on-error-container" data-design-text-token="label-sm">Absent</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+          <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Estimated wages for today</span>
+          <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">₹3,400</span>
+        </div>
+      </section>
+
+      <!-- Empty State Card (Hidden by default, toggled via button) -->
+      <section id="emptyStateCard" class="hidden bg-surface-container border border-outline-variant rounded-md p-6 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-primary-tint text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">person_add</span>
+        </div>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 class="font-title text-title-lg text-on-surface-container" data-design-text-token="title-lg">No records for Kharif 2026 yet</h2>
+          <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+            Start by adding your farm workers and their daily wages, or mark today’s attendance.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <a href="../worker-list/WorkerList.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Add Workers</span>
+          </a>
+          <a href="../daily-attendance/DailyAttendance.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-surface-container text-primary border border-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Mark Attendance</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section id="recentActivitySection" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Activity</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kharif 2026</span>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-surface-container border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Daily Attendance Saved</span>
+                <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">08 Dec 2026 · 8 workers</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">₹3,400</span>
+          </li>
+
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Paid Ravi Kumar</span>
+                <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">07 Dec 2026 · UPI</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-success tabular-nums" data-design-text-token="label-lg">₹2,000</span>
+          </li>
+
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Fertilisers · Urea Bags</span>
+                <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">05 Dec 2026 · Expense</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">₹4,200</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared 4-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container border-t border-outline-variant">
+      <div class="max-w-md md:max-w-2xl mx-auto grid grid-cols-4">
+        <a href="HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../worker-list/WorkerList.html" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workers</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Expenses</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Seasons</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var isEmpty = false;
+      var btn = document.getElementById('toggleEmptyBtn');
+      var label = document.getElementById('toggleEmptyLabel');
+      var statEarned = document.getElementById('statEarned');
+      var statPaid = document.getElementById('statPaid');
+      var statPending = document.getElementById('statPending');
+      var statExpenses = document.getElementById('statExpenses');
+      var todaySummary = document.getElementById('todaySummaryCard');
+      var emptyCard = document.getElementById('emptyStateCard');
+      var recentSection = document.getElementById('recentActivitySection');
+
+      btn.addEventListener('click', function () {
+        isEmpty = !isEmpty;
+        if (isEmpty) {
+          label.textContent = 'View Sample Data';
+          statEarned.textContent = '₹0';
+          statPaid.textContent = '₹0';
+          statPending.textContent = '₹0';
+          statExpenses.textContent = '₹0';
+          todaySummary.classList.add('hidden');
+          recentSection.classList.add('hidden');
+          emptyCard.classList.remove('hidden');
+        } else {
+          label.textContent = 'View Empty State';
+          statEarned.textContent = '₹48,500';
+          statPaid.textContent = '₹36,100';
+          statPending.textContent = '₹12,400';
+          statExpenses.textContent = '₹18,750';
+          todaySummary.classList.remove('hidden');
+          recentSection.classList.remove('hidden');
+          emptyCard.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

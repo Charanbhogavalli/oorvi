@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-blue: #014BAA;
+  --color-light-cream: #F8F3F0;
+  --color-pure-white: #FFFFFF;
+  --color-primary-text: #202124;
+  --color-secondary-text: #70757D;
+
+  --color-primary: #014BAA;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #D9E2FF;
+  --color-on-primary-container: #001944;
+  --color-primary-tint: #EDF0FF;
+
+  --color-surface: #F8F3F0;
+  --color-on-surface: #202124;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-container: #202124;
+  --color-surface-container-low: #F5F0ED;
+  --color-on-surface-variant: #484644;
+
+  --color-outline: #CAC6C3;
+  --color-outline-variant: #E6E2DF;
+
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C5FFCA;
+  --color-on-success-container: #00210A;
+
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDBCA;
+  --color-on-warning-container: #331200;
+
+  --color-error: #B91C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --font-display: "Nunito Sans", sans-serif;
+  --font-headline: "Nunito Sans", sans-serif;
+  --font-title: "Nunito Sans", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-label: "Source Sans 3", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

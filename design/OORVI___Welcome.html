@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OORVI — Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2033d8c31fdf8144===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#014BAA',
+        'light-cream': '#F8F3F0',
+        'pure-white': '#FFFFFF',
+        'primary-text': '#202124',
+        'secondary-text': '#70757D',
+        'primary': '#014BAA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001944',
+        'primary-tint': '#EDF0FF',
+        'surface': '#F8F3F0',
+        'on-surface': '#202124',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#202124',
+        'surface-container-low': '#F5F0ED',
+        'on-surface-variant': '#484644',
+        'outline': '#CAC6C3',
+        'outline-variant': '#E6E2DF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between max-w-md mx-auto px-6 py-10">
+    <!-- Top Brand Mark -->
+    <header class="pt-6 flex flex-col items-start gap-4">
+      <div class="flex items-center gap-2.5" aria-label="OORVI">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#014BAA"></rect>
+          <circle cx="18" cy="18" r="8.5" stroke="#FFFFFF" stroke-width="3.5"></circle>
+          <path d="M18 9.5V14.5M18 21.5V26.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-lg font-extrabold tracking-tight text-primary leading-none">OORVI</span>
+      </div>
+    </header>
+
+    <!-- Main Value Proposition -->
+    <main class="my-auto py-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Your farm. Your finances. Your control.
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          A simple daily notebook for your farm labour attendance, worker wages, payments, and season expenses.
+        </p>
+      </div>
+
+      <!-- Minimal Feature Pillars -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3.5" aria-label="What OORVI helps you track">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Daily Labour Attendance</span>
+            <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Mark full day, half day, or absent in seconds</span>
+          </div>
+        </div>
+
+        <div class="h-px bg-outline-variant"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">currency_rupee</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Automatic Wage Ledger</span>
+            <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Track earned wages, payments, and pending balances</span>
+          </div>
+        </div>
+
+        <div class="h-px bg-outline-variant"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Season-by-Season Records</span>
+            <span class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Keep Kharif, Rabi, and Summer books separate</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary & Secondary Actions -->
+    <footer class="flex flex-col gap-3 pb-2">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Get Started</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-surface-container text-primary border border-primary font-label text-label-lg hover:bg-primary-tint active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Login</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

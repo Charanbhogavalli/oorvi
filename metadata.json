@@ -1,0 +1,6 @@
+{
+  "name": "OORVI",
+  "description": "Digital farm notebook for daily worker attendance, individual wages, worker payments, farm expenses, and seasonal records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

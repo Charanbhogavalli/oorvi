@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OORVI — Worker List</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2033d8c31fdf8144===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#014BAA',
+        'light-cream': '#F8F3F0',
+        'pure-white': '#FFFFFF',
+        'primary-text': '#202124',
+        'secondary-text': '#70757D',
+        'primary': '#014BAA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001944',
+        'primary-tint': '#EDF0FF',
+        'surface': '#F8F3F0',
+        'on-surface': '#202124',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#202124',
+        'surface-container-low': '#F5F0ED',
+        'on-surface-variant': '#484644',
+        'outline': '#CAC6C3',
+        'outline-variant': '#E6E2DF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-2xl mx-auto">
+
+    <!-- Shared Top Header (Matches HomeDashboard verbatim) -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2" aria-label="OORVI">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#014BAA"></rect>
+          <circle cx="18" cy="18" r="8.5" stroke="#FFFFFF" stroke-width="3.5"></circle>
+          <path d="M18 9.5V14.5M18 21.5V26.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-md font-extrabold tracking-tight text-primary leading-none">OORVI</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Select agricultural season" class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-full bg-primary-tint text-primary border border-primary/20 font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md">Kharif 2026</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 pt-5 pb-24 flex flex-col gap-4">
+
+      <!-- Page Title & Add Worker CTA -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Workers</h1>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Individual daily wages &amp; balances</span>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-md">Add Worker</span>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+        <span class="sr-only">Search workers</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-secondary-text text-[20px] absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="workerSearch" type="search" placeholder="Search workers by name" class="w-full min-h-[48px] pl-10 pr-3.5 py-2.5 rounded bg-surface-container text-on-surface-container border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-lg placeholder:text-secondary-text">
+        </div>
+      </label>
+
+      <!-- Active / Inactive Filter Tabs -->
+      <div class="flex items-center gap-2" role="tablist" aria-label="Filter workers by status">
+        <button type="button" data-filter="active" class="filter-tab min-h-10 px-4 py-1.5 rounded-full font-label text-label-md bg-primary text-on-primary border border-primary">
+          <span data-design-text-token="label-md">Active (5)</span>
+        </button>
+        <button type="button" data-filter="inactive" class="filter-tab min-h-10 px-4 py-1.5 rounded-full font-label text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary">
+          <span data-design-text-token="label-md">Inactive (1)</span>
+        </button>
+        <button type="button" data-filter="all" class="filter-tab min-h-10 px-4 py-1.5 rounded-full font-label text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary">
+          <span data-design-text-token="label-md">All (6)</span>
+        </button>
+      </div>
+
+      <!-- Worker Cards List -->
+      <section id="workerCards" class="flex flex-col gap-3" aria-label="Worker directory">
+
+        <!-- Ravi Kumar -->
+        <a href="#" data-name="ravi kumar" data-state="active" class="worker-card block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Ravi Kumar</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹500/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-warning tabular-nums" data-design-text-token="title-md">₹3,500</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Raju Patel -->
+        <a href="#" data-name="raju patel" data-state="active" class="worker-card block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Raju Patel</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹400/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-warning tabular-nums" data-design-text-token="title-md">₹2,200</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Kumar Verma -->
+        <a href="#" data-name="kumar verma" data-state="active" class="worker-card block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Kumar Verma</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹600/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-warning tabular-nums" data-design-text-token="title-md">₹4,200</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Suresh Yadav -->
+        <a href="#" data-name="suresh yadav" data-state="active" class="worker-card block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Suresh Yadav</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹550/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-warning tabular-nums" data-design-text-token="title-md">₹2,500</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lakshmi Devi -->
+        <a href="#" data-name="lakshmi devi" data-state="active" class="worker-card block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Lakshmi Devi</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹450/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-success tabular-nums" data-design-text-token="title-md">₹0</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Settled</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Mohan Singh (Inactive) -->
+        <a href="#" data-name="mohan singh" data-state="inactive" class="worker-card hidden block bg-surface-container text-on-surface-container border border-outline-variant rounded-md p-4 shadow-sm hover:border-primary transition-colors duration-state-change opacity-85">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Mohan Singh</h2>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Inactive</span>
+              </div>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹450/day</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-title text-title-md text-success tabular-nums" data-design-text-token="title-md">₹0</span>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Settled</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- No Search Results State -->
+      <div id="noSearchResults" class="hidden bg-surface-container border border-outline-variant rounded-md p-6 text-center flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-secondary-text text-[28px]" aria-hidden="true">search_off</span>
+        <p class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">No matching workers found</p>
+        <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Try another name or switch the Active/Inactive filter.</p>
+      </div>
+    </main>
+
+    <!-- Shared 4-Tab Bottom Navigation (Matches HomeDashboard verbatim) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container border-t border-outline-variant">
+      <div class="max-w-md md:max-w-2xl mx-auto grid grid-cols-4">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="WorkerList.html" aria-current="page" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workers</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Expenses</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-secondary-text hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Seasons</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var currentFilter = 'active';
+      var searchInput = document.getElementById('workerSearch');
+      var cards = document.querySelectorAll('.worker-card');
+      var noResults = document.getElementById('noSearchResults');
+      var tabs = document.querySelectorAll('.filter-tab');
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var state = card.getAttribute('data-state');
+          var name = card.getAttribute('data-name');
+          var matchesFilter = currentFilter === 'all' || state === currentFilter;
+          var matchesQuery = !q || name.indexOf(q) !== -1;
+
+          if (matchesFilter && matchesQuery) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visible === 0) noResults.classList.remove('hidden');
+        else noResults.classList.add('hidden');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            if (t === tab) {
+              t.className = 'filter-tab min-h-10 px-4 py-1.5 rounded-full font-label text-label-md bg-primary text-on-primary border border-primary';
+            } else {
+              t.className = 'filter-tab min-h-10 px-4 py-1.5 rounded-full font-label text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

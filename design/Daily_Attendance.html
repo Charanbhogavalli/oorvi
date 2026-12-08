@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OORVI — Daily Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2033d8c31fdf8144===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#014BAA',
+        'light-cream': '#F8F3F0',
+        'pure-white': '#FFFFFF',
+        'primary-text': '#202124',
+        'secondary-text': '#70757D',
+        'primary': '#014BAA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001944',
+        'primary-tint': '#EDF0FF',
+        'surface': '#F8F3F0',
+        'on-surface': '#202124',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#202124',
+        'surface-container-low': '#F5F0ED',
+        'on-surface-variant': '#484644',
+        'outline': '#CAC6C3',
+        'outline-variant': '#E6E2DF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-2xl mx-auto">
+
+    <!-- Contextual Task Header -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Daily Attendance</h1>
+          <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Kharif 2026</span>
+        </div>
+      </div>
+
+      <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary-tint text-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+        <span data-design-text-token="label-md">History</span>
+      </button>
+    </header>
+
+    <!-- Main Attendance Entry -->
+    <main class="flex-1 px-4 pt-4 pb-36 flex flex-col gap-4">
+
+      <!-- Date Selector Card -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-3 flex items-center justify-between gap-2" aria-label="Attendance date">
+        <button type="button" aria-label="Previous day" class="w-10 h-10 rounded flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">calendar_today</span>
+          <span class="font-title text-title-md text-on-surface-container tabular-nums" data-design-text-token="title-md">Today, 08 Dec 2026</span>
+        </div>
+
+        <button type="button" aria-label="Next day" disabled class="w-10 h-10 rounded flex items-center justify-center text-outline cursor-not-allowed">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Save Confirmation Banner (Hidden until Save clicked) -->
+      <div id="saveConfirmation" role="status" class="hidden bg-success-container text-on-success-container border border-success/30 rounded-md px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Attendance saved for 08 Dec 2026.</span>
+        </div>
+      </div>
+
+      <!-- Active Workers List -->
+      <section aria-label="Active workers attendance" class="flex flex-col gap-3" id="workerAttendanceList">
+
+        <!-- Worker 1: Ravi Kumar (Full Day) -->
+        <article class="worker-row bg-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col gap-3" data-wage="500" data-status="full">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Ravi Kumar</h2>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹500/day</span>
+            </div>
+            <span class="row-earned font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">₹500</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Attendance status for Ravi Kumar">
+            <button type="button" data-choice="full" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-success text-on-success border-success">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+            <button type="button" data-choice="half" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-warning">
+              <span data-design-text-token="label-md">Half Day</span>
+            </button>
+            <button type="button" data-choice="absent" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-error">
+              <span data-design-text-token="label-md">Absent</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Worker 2: Raju Patel (Half Day) -->
+        <article class="worker-row bg-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col gap-3" data-wage="400" data-status="half">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Raju Patel</h2>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹400/day</span>
+            </div>
+            <span class="row-earned font-headline text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">₹200</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Attendance status for Raju Patel">
+            <button type="button" data-choice="full" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-success">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+            <button type="button" data-choice="half" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-warning text-on-warning border-warning">
+              <span data-design-text-token="label-md">Half Day</span>
+            </button>
+            <button type="button" data-choice="absent" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-error">
+              <span data-design-text-token="label-md">Absent</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Worker 3: Kumar Verma (Absent) -->
+        <article class="worker-row bg-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col gap-3" data-wage="600" data-status="absent">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Kumar Verma</h2>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹600/day</span>
+            </div>
+            <span class="row-earned font-headline text-headline-md text-secondary-text tabular-nums" data-design-text-token="headline-md">₹0</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Attendance status for Kumar Verma">
+            <button type="button" data-choice="full" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-success">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+            <button type="button" data-choice="half" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-warning">
+              <span data-design-text-token="label-md">Half Day</span>
+            </button>
+            <button type="button" data-choice="absent" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-error text-on-error border-error">
+              <span data-design-text-token="label-md">Absent</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Worker 4: Suresh Yadav (Full Day) -->
+        <article class="worker-row bg-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col gap-3" data-wage="550" data-status="full">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Suresh Yadav</h2>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹550/day</span>
+            </div>
+            <span class="row-earned font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">₹550</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Attendance status for Suresh Yadav">
+            <button type="button" data-choice="full" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-success text-on-success border-success">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+            <button type="button" data-choice="half" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-warning">
+              <span data-design-text-token="label-md">Half Day</span>
+            </button>
+            <button type="button" data-choice="absent" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-error">
+              <span data-design-text-token="label-md">Absent</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Worker 5: Lakshmi Devi (Full Day) -->
+        <article class="worker-row bg-surface-container border border-outline-variant rounded-md p-3.5 shadow-sm flex flex-col gap-3" data-wage="450" data-status="full">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">Lakshmi Devi</h2>
+              <span class="font-body text-body-md text-secondary-text tabular-nums" data-design-text-token="body-md">Daily wage: ₹450/day</span>
+            </div>
+            <span class="row-earned font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">₹450</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Attendance status for Lakshmi Devi">
+            <button type="button" data-choice="full" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-success text-on-success border-success">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+            <button type="button" data-choice="half" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-warning">
+              <span data-design-text-token="label-md">Half Day</span>
+            </button>
+            <button type="button" data-choice="absent" class="att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change bg-surface-container text-on-surface-variant border-outline hover:border-error">
+              <span data-design-text-token="label-md">Absent</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Summary & Save Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container border-t border-outline-variant px-4 py-3">
+      <div class="max-w-md md:max-w-2xl mx-auto flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-md text-success tabular-nums" id="countPresent" data-design-text-token="label-md">3 Present</span>
+            <span class="font-label text-label-md text-warning tabular-nums" id="countHalf" data-design-text-token="label-md">1 Half</span>
+            <span class="font-label text-label-md text-error tabular-nums" id="countAbsent" data-design-text-token="label-md">1 Absent</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Today:</span>
+            <span class="font-headline text-headline-md text-on-surface-container tabular-nums" id="totalToday" data-design-text-token="headline-md">₹1,700</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="saveAttendanceBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Save Attendance</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      function recalc() {
+        var rows = document.querySelectorAll('.worker-row');
+        var present = 0, half = 0, absent = 0, total = 0;
+
+        rows.forEach(function (row) {
+          var wage = parseInt(row.getAttribute('data-wage'), 10);
+          var status = row.getAttribute('data-status');
+          var earnedEl = row.querySelector('.row-earned');
+          var earned = 0;
+
+          if (status === 'full') {
+            present++;
+            earned = wage;
+            earnedEl.className = 'row-earned font-headline text-headline-md text-success tabular-nums';
+          } else if (status === 'half') {
+            half++;
+            earned = Math.round(wage * 0.5);
+            earnedEl.className = 'row-earned font-headline text-headline-md text-warning tabular-nums';
+          } else {
+            absent++;
+            earned = 0;
+            earnedEl.className = 'row-earned font-headline text-headline-md text-secondary-text tabular-nums';
+          }
+
+          earnedEl.textContent = formatINR(earned);
+          total += earned;
+        });
+
+        document.getElementById('countPresent').textContent = present + ' Present';
+        document.getElementById('countHalf').textContent = half + ' Half';
+        document.getElementById('countAbsent').textContent = absent + ' Absent';
+        document.getElementById('totalToday').textContent = formatINR(total);
+      }
+
+      document.querySelectorAll('.worker-row').forEach(function (row) {
+        var buttons = row.querySelectorAll('.att-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var choice = btn.getAttribute('data-choice');
+            row.setAttribute('data-status', choice);
+
+            buttons.forEach(function (b) {
+              var c = b.getAttribute('data-choice');
+              b.className = 'att-btn min-h-[44px] rounded font-label text-label-md border transition-colors duration-state-change ';
+              if (c === choice) {
+                if (c === 'full') b.className += 'bg-success text-on-success border-success';
+                else if (c === 'half') b.className += 'bg-warning text-on-warning border-warning';
+                else b.className += 'bg-error text-on-error border-error';
+              } else {
+                b.className += 'bg-surface-container text-on-surface-variant border-outline';
+              }
+            });
+
+            recalc();
+          });
+        });
+      });
+
+      document.getElementById('saveAttendanceBtn').addEventListener('click', function () {
+        var banner = document.getElementById('saveConfirmation');
+        banner.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      recalc();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,444 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated farmer account profile and UI preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "farmName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "activeSeasonId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Farm worker profile with individual daily wage stored in integer paise.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "dailyWagePaise": {
+          "type": "integer",
+          "description": "Positive integer wage in paise (e.g., 50000 for ₹500)."
+        },
+        "joiningDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "dailyWagePaise", "joiningDate", "isActive", "createdAt", "updatedAt"]
+    },
+    "Season": {
+      "title": "Season",
+      "description": "Agricultural season container isolating attendance, wages, payments, and expenses.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "startDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "closedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "startDate", "status", "createdAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Single daily attendance record for a worker in a season, storing historical wage rate snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "attendanceType": {
+          "type": "string",
+          "enum": ["full", "half", "absent"]
+        },
+        "wageRatePaise": {
+          "type": "integer",
+          "description": "Snapshot of worker daily wage in paise when attendance was recorded."
+        },
+        "earnedWagePaise": {
+          "type": "integer",
+          "description": "Calculated wage earned in integer paise."
+        },
+        "correctionCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "seasonId",
+        "workerId",
+        "workDate",
+        "attendanceType",
+        "wageRatePaise",
+        "earnedWagePaise",
+        "correctionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceCorrection": {
+      "title": "AttendanceCorrection",
+      "description": "Immutable audit log entry when an existing attendance record is corrected.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "previousType": {
+          "type": "string",
+          "enum": ["full", "half", "absent"]
+        },
+        "newType": {
+          "type": "string",
+          "enum": ["full", "half", "absent"]
+        },
+        "previousEarnedPaise": {
+          "type": "integer"
+        },
+        "newEarnedPaise": {
+          "type": "integer"
+        },
+        "wageRatePaise": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "seasonId",
+        "workerId",
+        "workDate",
+        "previousType",
+        "newType",
+        "previousEarnedPaise",
+        "newEarnedPaise",
+        "wageRatePaise",
+        "createdAt"
+      ]
+    },
+    "WorkerSeasonLedger": {
+      "title": "WorkerSeasonLedger",
+      "description": "Atomic per-worker, per-season balance ledger enforced in transactions and security rules.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalEarnedPaise": {
+          "type": "integer"
+        },
+        "totalPaidPaise": {
+          "type": "integer"
+        },
+        "pendingPaise": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "seasonId",
+        "workerId",
+        "totalEarnedPaise",
+        "totalPaidPaise",
+        "pendingPaise",
+        "updatedAt"
+      ]
+    },
+    "WorkerPayment": {
+      "title": "WorkerPayment",
+      "description": "Payment made to a worker within a season with idempotency key and method.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "paymentDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "upi", "other"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "seasonId",
+        "workerId",
+        "amountPaise",
+        "paymentDate",
+        "paymentMethod",
+        "idempotencyKey",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Non-labour farm expense belonging to a single season.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Seeds",
+            "Fertilisers",
+            "Pesticides",
+            "Fuel",
+            "Electricity",
+            "Irrigation",
+            "Transport",
+            "Machinery rental",
+            "Maintenance",
+            "Other"
+          ]
+        },
+        "expenseDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "seasonId",
+        "amountPaise",
+        "category",
+        "expenseDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private farmer profile and selected active season preference."
+    },
+    "/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/Worker" },
+      "description": "Farm worker profiles owned by the authenticated user."
+    },
+    "/seasons/{seasonId}": {
+      "schema": { "$ref": "#/entities/Season" },
+      "description": "Agricultural seasons owned by the authenticated user."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Daily attendance records keyed deterministically as {seasonId}_{workerId}_{workDate}."
+    },
+    "/attendance/{attendanceId}/corrections/{correctionId}": {
+      "schema": { "$ref": "#/entities/AttendanceCorrection" },
+      "description": "Immutable correction audit trail for edited attendance records."
+    },
+    "/workerSeasonLedgers/{ledgerId}": {
+      "schema": { "$ref": "#/entities/WorkerSeasonLedger" },
+      "description": "Atomic per-worker per-season earned/paid/pending ledger keyed as {seasonId}_{workerId}."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/WorkerPayment" },
+      "description": "Worker payments keyed by idempotencyKey to prevent duplicate submissions."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Controlled-category farm expenses scoped to a season."
+    }
+  }
+}
